@@ -6,7 +6,14 @@
 
 Explore 1,100+ AI projects or find apps, tools and skills for a task. Pick a poster, slide deck, short video or interactive site you like. Adapt the instructions to your topic and take them to your AI assistant.
 
-[![从作品到制作说明 · Pick a project, change the theme and copy the brief](./yesthis-demo.gif)](https://tongkuan.app/en/works/#picks=1166,1164,1160)
+[手机试玩软糖叠印](https://tongkuan.app/works/1166/) · [Try the interactive print](https://tongkuan.app/en/works/1166/)
+
+<a href="https://tongkuan.app/en/works/#picks=1166,1164,1160">
+  <picture>
+    <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/yes-this-app/dsh-plugin-tongkuan/main/yesthis-mobile.gif">
+    <img src="./yesthis-demo.gif" alt="挑一件作品，换成你的主题，复制创作说明 · Pick a project, change the theme and copy the brief">
+  </picture>
+</a>
 
 [试试这三件作品](https://tongkuan.app/works/#picks=1166,1164,1160) · [Try these three projects](https://tongkuan.app/en/works/#picks=1166,1164,1160)
 
