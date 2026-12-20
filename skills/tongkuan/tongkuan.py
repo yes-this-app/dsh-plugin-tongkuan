@@ -1,5 +1,8 @@
 """Read public YesThis catalogs or create a drink plan, quiz or word search offline. Python 3.9+."""
 import argparse
+import gzip
+import io
+import zlib
 import html
 import base64
 import json
@@ -18,12 +21,30 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise ValueError("Unexpected catalog redirect")
 
 
-def fetch(kind):
-    request = urllib.request.Request(SITE + PATHS[kind], headers={"User-Agent": "YesThis-Skill/1.0"})
+def read_public(url, limit):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "YesThis-Skill/1.1", "Accept-Encoding": "gzip"
+    })
     with urllib.request.build_opener(NoRedirect()).open(request, timeout=15) as response:
-        data = response.read(4_000_001)
-    if len(data) > 4_000_000:
-        raise ValueError("Catalog too large")
+        encoding = response.headers.get("Content-Encoding", "identity").strip().lower()
+        data = response.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError("Response too large")
+    if encoding == "gzip":
+        try:
+            with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
+                data = stream.read(limit + 1)
+        except (EOFError, OSError, zlib.error) as error:
+            raise ValueError("Invalid gzip response") from error
+        if len(data) > limit:
+            raise ValueError("Decoded response too large")
+    elif encoding != "identity":
+        raise ValueError("Unexpected response encoding")
+    return data
+
+
+def fetch(kind):
+    data = read_public(SITE + PATHS[kind], 4_000_000)
     return json.loads(data)
 
 
@@ -155,11 +176,7 @@ def brief(query, lang):
     url = SITE + ("/en" if lang=="en" else "") + "/works/" + str(ident) + "/"
     if row["url"] != url:
         raise ValueError("Unexpected guide address")
-    request = urllib.request.Request(url, headers={"User-Agent": "YesThis-Skill/1.1"})
-    with urllib.request.build_opener(NoRedirect()).open(request, timeout=15) as response:
-        data = response.read(512001)
-    if len(data)>512000:
-        raise ValueError("Guide too large")
+    data = read_public(url, 512000)
     return [dict(row, reference_brief=extract_brief(data.decode("utf-8"), lang))]
 
 
