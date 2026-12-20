@@ -4,11 +4,11 @@
 
 Find a reference and turn it into a project brief. Try an example before installing.
 
-[中文使用指南](https://tongkuan.app/agents/) · [English guide](https://tongkuan.app/en/agents/) · [日本語 · 한국어 · Русский](https://tongkuan.app/en/agents/)
+[中文使用指南](https://tongkuan.app/agents/) · [Try a task in your language](https://tongkuan.app/en/agents/) · [16 languages](#languages)
 
-在指南右上角选择语言，试试找灵感、找工具、做海报或出一道找词题。复制任务无需安装插件。
+在指南顶部选择语言，试试找灵感、找工具、做海报或出一道找词题。复制任务，粘贴到你的 AI 助手即可，无需安装插件。
 
-Choose your language in the guide. Pick a task and copy it into your assistant. No installation is needed to try it.
+Choose a language at the top of the guide. Find inspiration or tools, plan a poster, or make a word game. Copy the task into your AI assistant. No installation required.
 
 **试着问同款** · 「做个找单词游戏」「三题挑战」「投篮实验」「我刚装好 Claude Code 能干什么」。打开返回的链接即可开始。
 
@@ -121,3 +121,28 @@ dsh plugin --profile web remove dsh-plugin-tongkuan
 已在 macOS arm64 的 DSH 0.2.2-alpha.3 和 0.3.0-rc.4 独立配置中验证。此命令仅针对 DSH 中的插件。
 
 Verified in isolated web profiles on macOS arm64 with DSH 0.2.2-alpha.3 and 0.3.0-rc.4. This command only targets the DSH plugin.
+
+## Languages
+
+[Open the AI guide](https://tongkuan.app/en/agents/) · [打开中文指南](https://tongkuan.app/agents/)
+
+The website supports 16 languages for core controls and the four guide tasks. Some examples and advanced options remain in English. Your assistant controls its own interface language.
+
+| Language | Try a poster brief |
+| --- | --- |
+| 简体中文 | 选择「海报」，输入主题，再复制给 AI。 |
+| 繁體中文 | 選擇「海報」，輸入主題，再複製給 AI。 |
+| English | Choose Poster, enter a topic and copy the brief into your AI assistant. |
+| Español | Elige «Cartel», escribe el tema y copia las instrucciones en tu asistente de IA. |
+| Português (Brasil) | Escolha “Cartaz”, digite o tema e cole as instruções no seu assistente de IA. |
+| Bahasa Indonesia | Pilih “Poster”, masukkan topik, lalu salin instruksi ke asisten AI Anda. |
+| Tiếng Việt | Chọn “Áp phích”, nhập chủ đề rồi sao chép hướng dẫn vào trợ lý AI. |
+| ไทย | เลือก “โปสเตอร์” ใส่หัวข้อ แล้วคัดลอกคำสั่งไปวางในผู้ช่วย AI |
+| Türkçe | “Afiş” seçeneğini seç, konunu yaz ve talimatları yapay zekâ asistanına yapıştır. |
+| Français | Choisissez « Affiche », indiquez le thème et copiez la consigne dans votre assistant IA. |
+| Deutsch | Wähle „Plakat“, gib dein Thema ein und kopiere den Auftrag in deinen KI-Assistenten. |
+| العربية | اختر «ملصق»، وأدخل الموضوع، ثم انسخ التعليمات والصقها في مساعدك. |
+| हिन्दी | “पोस्टर” चुनें, विषय लिखें और निर्देश अपने AI सहायक में पेस्ट करें। |
+| 日本語 | 「ポスター」を選び、テーマを入力して、指示を AI アシスタントに貼り付けます。 |
+| 한국어 | 포스터를 선택하고 주제를 입력한 뒤 안내문을 AI 도우미에 붙여 넣으세요. |
+| Русский | Выберите плакат, укажите тему и вставьте задание в чат с ИИ. |
