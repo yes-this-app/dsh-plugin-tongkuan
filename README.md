@@ -18,6 +18,10 @@ Search with tongkuan_find, prepare a task with tongkuan_start, or adapt a work w
 
 ## 安装 · Install
 
+任选一种方式即可。Choose one installation method.
+
+### 官网索引 · DSH plugin manager
+
 在 DSH 插件中启用实验性自定义插件索引。在「发现」里添加下方地址，核对来源和版本，确认安装同款。试试「用同款帮我做一张活动海报」。
 
 Enable experimental custom plugin indexes in DSH Plugins. Under Discover, add the following source, check the package source and version, and confirm installation. Try “Make an event poster with YesThis.”
@@ -25,5 +29,23 @@ Enable experimental custom plugin indexes in DSH Plugins. Under Discover, add th
 ```text
 https://tongkuan.app/dsh/index.json
 ```
+
+### GitHub · DSH CLI
+
+已安装 DSH 的用户可在终端直接安装。以下命令将版本固定为已验证的 0.7.9。
+
+With DSH installed, run this in a terminal to install the verified 0.7.9 revision.
+
+```sh
+dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#cf12b6e208f45473a2a18c29d0ac97fdbdc9b03f --ignore-scripts
+```
+
+### 试一试 · Try it
+
+> 用同款搜索「周末活动海报」，参考第 48 号作品，把主题换成「周日手冲课」。给我制作说明和作品链接。
+
+> Use YesThis to search for “event poster”. Adapt work 48 for a “Sunday coffee workshop”. Give me the brief and the example link.
+
+[查看参考作品](https://tongkuan.app/works/48/) · [View the example](https://tongkuan.app/en/works/48/)
 
 Tested with DSH 0.2.2-alpha.3. The built-in directory works offline. The only network request made by the plugin is a periodic check for reviewed updates on tongkuan.app. Website features depend on the deployed site version.
