@@ -4,6 +4,12 @@
 
 Find a reference and turn it into a project brief. Try an example before installing.
 
+**免安装试玩** · [咖啡店找单词](https://tongkuan.app/agents/#ws1=00000003.COFFEE.TEA.MILK.LATTE) · [Play in English](https://tongkuan.app/en/agents/#ws1=00000003.COFFEE.TEA.MILK.LATTE)
+
+点单词的首尾字母。换成自己的词表，就能出题给朋友。链接包含词表，请勿填写隐私信息。
+
+Tap the first and last letters. Change the words to challenge a friend. Links contain the word list, so leave out private details.
+
 [睡莲池找单词](https://tongkuan.app/works/1075/?via=github_release) · [试玩江湾末班车](https://tongkuan.app/works/1066/?via=github_release) · [火星投篮挑战](https://tongkuan.app/play/#guess-mars) · [互动作品](https://tongkuan.app/works/#play) · [短片](https://tongkuan.app/works/#video) · [图片](https://tongkuan.app/works/#image) · [安装指南](https://tongkuan.app/agents/)
 
 [Pond Search](https://tongkuan.app/en/works/1075/?via=github_release) · [Jiangwan Last Train](https://tongkuan.app/en/works/1066/?via=github_release) · [Try the Mars shot](https://tongkuan.app/en/play/#guess-mars) · [Interactive](https://tongkuan.app/en/works/#play) · [Videos](https://tongkuan.app/en/works/#video) · [Images](https://tongkuan.app/en/works/#image) · [Setup](https://tongkuan.app/en/agents/)
@@ -39,6 +45,10 @@ npx skills@1.11.0 add yes-this-app/dsh-plugin-tongkuan --skill tongkuan
 ```
 
 > 用同款帮我出三道适合小学生的太阳系趣味题，给我一个能直接玩的链接。
+
+> 用同款做一局海洋动物找单词，给我能直接玩的链接。
+
+> Use YesThis to make a playable word search about ocean animals.
 
 > Use YesThis to find a slide skill for Claude Code and show me one example I can adapt.
 
