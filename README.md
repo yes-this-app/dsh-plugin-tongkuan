@@ -6,6 +6,12 @@
 
 [微缩工作室 · Miniature studio](https://tongkuan.app/works/16/#piece/16) · [网页演示 · Slides](https://tongkuan.app/works/20/#piece/20) · [互动星系 · Galaxy](https://tongkuan.app/works/30/#piece/30)
 
+**跑步时超过第二名，你排第几？** [试试三道直觉题](https://tongkuan.app/challenge/#q1=5LiJ6YGT6aKY77yM5rWL5rWL5L2g55qE55u06KeJCui3keatpeaXtuS9oOi2hei_h-S6huesrOS6jOWQje-8jOeOsOWcqOaOkuesrOWHoO-8nwrnrKzkuIAKKuesrOS6jArnrKzkuIkK5L2g5Y2g5LqG56ys5LqM5ZCN55qE5L2N572u77yM56ys5LiA5ZCN6L-Y5Zyo5YmN6Z2i44CCCuS4gOW8oOe6uOWvueaKmOS4ieasoeWQju-8jOWPoOS6huWHoOWxgu-8nwrlha3lsYIK5Lmd5bGCCirlhavlsYIK5q-P5qyh57-75YCN77yMMiDDlyAyIMOXIDIgPSA444CCCuS7iuWkqeaYr-WRqOS6lO-8jDEwMCDlpKnlkI7mmK_lkajlh6DvvJ8KKuWRqOaXpQrlkajkuIAK5ZGo5LiJCjEwMCDlpKnnrYnkuo4gMTQg5ZGo5YaN5YqgIDIg5aSp44CC) · [Play in English](https://tongkuan.app/en/challenge/#q1=Q2FuIHlvdSB0cnVzdCB5b3VyIGludHVpdGlvbj8KWW91IHBhc3MgdGhlIHJ1bm5lciBpbiBzZWNvbmQgcGxhY2UuIFdoZXJlIGFyZSB5b3Ugbm93PwpGaXJzdAoqU2Vjb25kClRoaXJkCllvdSB0b29rIHNlY29uZCBwbGFjZS4gVGhlIGxlYWRlciBpcyBzdGlsbCBhaGVhZC4KRm9sZCBwYXBlciBpbiBoYWxmIHRocmVlIHRpbWVzLiBIb3cgbWFueSBsYXllcnM_ClNpeApOaW5lCipFaWdodApFYWNoIGZvbGQgZG91YmxlcyB0aGUgbGF5ZXJzLiBUd28gY3ViZWQgaXMgZWlnaHQuClRvZGF5IGlzIEZyaWRheS4gV2hhdCBkYXkgaXMgaXQgaW4gMTAwIGRheXM_CipTdW5kYXkKTW9uZGF5CldlZG5lc2RheQoxMDAgZGF5cyBpcyAxNCB3ZWVrcyBhbmQgdHdvIGRheXMu)
+
+无需登录。答完点「我也来出题」，把你的主题交给 AI，生成一组题目分享给朋友。链接里有答案，适合趣味挑战。
+
+No sign-in. Play, choose **Make my own**, then ask your AI for a quiz on any topic. Shared links contain the answer key. [Format for agents](https://tongkuan.app/challenge/agent.json)
+
 [安装与入门示例 · Quick start](https://tongkuan.app/agents/)
 
 用 tongkuan_prompt 离线查找 [20 个提示词](https://tongkuan.app/examples/)，例如「给我一个周报提示词」。
