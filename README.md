@@ -22,7 +22,25 @@ Use tongkuan_prompt offline to find [20 examples](https://tongkuan.app/en/exampl
 
 Search with tongkuan_find, prepare a task with tongkuan_start, or adapt a work with tongkuan_make. Only the public directory is fetched. No search terms are sent. Open the returned local URL on tongkuan.app to continue. Third-party links are references only.
 
-## 安装 · Install
+## Codex / Claude Code · Agent Skill
+
+不需要 DSH。在项目目录执行下方命令，选择你使用的助手。先[查看 Skill 和脚本](skills/tongkuan/)，确认安装范围。已安装同名 Skill 时请先比对内容。
+
+No DSH required. Review [the skill and helper](skills/tongkuan/), run this in your project and select your agent. Check any existing tongkuan skill before replacing it.
+
+```sh
+npx skills@1.11.0 add yes-this-app/dsh-plugin-tongkuan --skill tongkuan
+```
+
+> 用同款帮我出三道适合小学生的太阳系趣味题，给我一个能直接玩的链接。
+
+> Use YesThis to find a slide skill for Claude Code and show me one example I can adapt.
+
+脚本可选，需要 Python 3.9+。工具查询仅下载公开目录，在本机匹配。趣味题链接本地生成，包含答案，请勿放入私人信息。
+
+The optional Python 3.9+ helper filters public catalogs locally. Quiz links are generated offline and include answers. Leave out private data.
+
+## DSH 安装 · DSH install
 
 任选一种方式即可。Choose one installation method.
 
