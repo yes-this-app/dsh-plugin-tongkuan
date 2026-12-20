@@ -143,6 +143,6 @@ The website supports 16 languages for core controls and the four guide tasks. So
 | Deutsch | Wähle „Plakat“, gib dein Thema ein und kopiere den Auftrag in deinen KI-Assistenten. |
 | العربية | اختر «ملصق»، وأدخل الموضوع، ثم انسخ التعليمات والصقها في مساعدك. |
 | हिन्दी | “पोस्टर” चुनें, विषय लिखें और निर्देश अपने AI सहायक में पेस्ट करें। |
-| 日本語 | 「ポスター」を選び、テーマを入力して、指示を AI アシスタントに貼り付けます。 |
+| 日本語 | [文化祭のポスターを漫画風に作る](https://tongkuan.app/ja/ai-poster/)。出し物の名前を変えて、指示文を画像生成AIに貼り付けます。 |
 | 한국어 | 포스터를 선택하고 주제를 입력한 뒤 안내문을 AI 도우미에 붙여 넣으세요. |
 | Русский | Выберите плакат, укажите тему и вставьте задание в чат с ИИ. |
