@@ -1,4 +1,4 @@
-"""Read public YesThis catalogs or create a quiz or word search offline. Python 3.9+."""
+"""Read public YesThis catalogs or create a drink plan, quiz or word search offline. Python 3.9+."""
 import argparse
 import html
 import base64
@@ -6,6 +6,7 @@ import json
 import re
 import sys
 import urllib.request
+from urllib.parse import quote
 
 SITE = "https://tongkuan.app"
 PATHS = {"play": "/play/agent.json", "prompt": "/prompts.json", "work": "/tasks.json", "task": "/tasks.json",
@@ -24,6 +25,15 @@ def fetch(kind):
     if len(data) > 4_000_000:
         raise ValueError("Catalog too large")
     return json.loads(data)
+
+
+def drink(raw, lang):
+    """Build a local plan URL. A shared fragment is readable by recipients."""
+    name = raw.strip()
+    if (lang not in ("en", "zh") or not name or len(name.encode("utf-16-le")) > 128
+            or re.search(r"[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]", raw)):
+        raise ValueError("Invalid drink name")
+    return SITE + ("/en" if lang == "en" else "") + "/works/drink-launch/#drink1=" + quote(name, safe="")
 
 
 def words(raw, lang):
@@ -189,7 +199,7 @@ def search(kind, query, lang, host=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=("work","brief","prompt","task","tool","quiz","play","words"))
+    parser.add_argument("kind", choices=("work","brief","prompt","task","tool","quiz","play","words","drink"))
     parser.add_argument("query", nargs="?")
     parser.add_argument("--lang", choices=("zh","en"), default="en")
     parser.add_argument("--host")
@@ -197,7 +207,9 @@ def main():
     if args.host and args.kind != "tool":
         parser.error("--host applies only to tools")
     try:
-        if args.kind == "words":
+        if args.kind == "drink":
+            print(drink(args.query or "", args.lang))
+        elif args.kind == "words":
             if not args.query:
                 parser.error("Pass a comma-separated word list")
             print(words(args.query, args.lang))
@@ -213,6 +225,8 @@ def main():
                 parser.error("Enter a query")
             print(json.dumps(search(args.kind,args.query,args.lang,args.host), ensure_ascii=False))
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        if args.kind == "drink":
+            parser.exit(1, "Use a public drink name up to 64 UTF-16 units without control characters.\n")
         if args.kind == "words":
             parser.exit(1, "Use 2 to 6 distinct English words of 2 to 8 letters each.\n")
         parser.exit(1, "Quiz input invalid. Check the format.\n" if args.kind=="quiz" else
