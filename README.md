@@ -6,6 +6,10 @@
 
 Explore 1,100+ AI projects or find apps, tools and skills for a task. Pick a poster, slide deck, short video or interactive site you like. Adapt the instructions to your topic and take them to your AI assistant.
 
+[![从作品到制作说明 · Pick a project, change the theme and copy the brief](./yesthis-demo.gif)](https://tongkuan.app/en/works/#picks=1166,1164,1160)
+
+[试试这三件作品](https://tongkuan.app/works/#picks=1166,1164,1160) · [Try these three projects](https://tongkuan.app/en/works/#picks=1166,1164,1160)
+
 ### 在 AI 助手里使用同款 · Use YesThis with DeepSeek Harness, Copilot CLI, Codex or Claude Code
 
 [中文使用指南](https://tongkuan.app/agents/) · [Try a task in your language](https://tongkuan.app/en/agents/) · [16 languages](#languages)
