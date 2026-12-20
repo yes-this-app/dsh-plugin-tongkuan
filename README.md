@@ -4,6 +4,12 @@
 
 Find a reference and turn it into a project brief. Try an example before installing.
 
+[中文使用指南](https://tongkuan.app/agents/) · [English guide](https://tongkuan.app/en/agents/) · [日本語 · 한국어 · Русский](https://tongkuan.app/en/agents/)
+
+在指南右上角选择语言，试试找灵感、找工具、做海报或出一道找词题。复制任务无需安装插件。
+
+Choose your language in the guide. Pick a task and copy it into your assistant. No installation is needed to try it.
+
 **试着问同款** · 「做个找单词游戏」「三题挑战」「投篮实验」「我刚装好 Claude Code 能干什么」。打开返回的链接即可开始。
 
 **Try asking YesThis** · “Make a word search”, “Quiz maker”, “Gravity lab” or “Getting started with Codex”. Open the returned link to start.
@@ -27,8 +33,6 @@ Tap the first and last letters. Change the words to challenge a friend. Links co
 无需登录。答完点「我也来出题」，把你的主题交给 AI，生成一组题目分享给朋友。链接里有答案，适合趣味挑战。
 
 No sign-in. Play, choose **Make my own**, then ask your AI for a quiz on any topic. Shared links contain the answer key. [Format for agents](https://tongkuan.app/challenge/agent.json)
-
-[安装与入门示例 · Quick start](https://tongkuan.app/agents/)
 
 用 tongkuan_prompt 离线查找 [20 个提示词](https://tongkuan.app/examples/)，例如「给我一个周报提示词」。
 
