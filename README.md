@@ -76,12 +76,12 @@ https://tongkuan.app/dsh/index.json
 
 ### GitHub · DSH CLI
 
-已安装 DSH 的用户可在终端直接安装。以下命令将版本固定为已验证的 0.7.18。
+已安装 DSH 的用户可在终端直接安装。以下命令将版本固定为已验证的 0.7.19。
 
-With DSH installed, run this in a terminal to install the verified 0.7.18 revision.
+With DSH installed, run this in a terminal to install the verified 0.7.19 revision.
 
 ```sh
-dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#v0.7.18 --ignore-scripts
+dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#v0.7.19 --ignore-scripts
 ```
 
 ### 试一试 · Try it
