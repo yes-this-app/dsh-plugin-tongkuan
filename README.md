@@ -107,3 +107,17 @@ dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#v0.7.21 --i
 [查看参考作品](https://tongkuan.app/works/48/) · [View the example](https://tongkuan.app/en/works/48/)
 
 Tested with DSH 0.2.2-alpha.3 and 0.3.0-rc.4. The built-in directory works offline. The only network request made by the plugin is a periodic check for reviewed updates on tongkuan.app. Website features depend on the deployed site version.
+
+### 卸载 · Uninstall from DSH
+
+如果你用上面的命令安装到了 web 配置，在终端运行下面的命令，然后重启该配置的会话。卸载时不要加 `--ignore-scripts`。
+
+If you used the web profile above, run this command and restart that profile’s session. Omit the install-only `--ignore-scripts` flag.
+
+```sh
+dsh plugin --profile web remove dsh-plugin-tongkuan
+```
+
+已在 macOS arm64 的 DSH 0.2.2-alpha.3 和 0.3.0-rc.4 独立配置中验证。此命令仅针对 DSH 中的插件。
+
+Verified in isolated web profiles on macOS arm64 with DSH 0.2.2-alpha.3 and 0.3.0-rc.4. This command only targets the DSH plugin.
