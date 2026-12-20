@@ -1,4 +1,4 @@
-"""Read public YesThis catalogs or assemble a local quiz. Python 3.9+."""
+"""Read public YesThis catalogs or create a quiz or word search offline. Python 3.9+."""
 import argparse
 import base64
 import json
@@ -23,6 +23,18 @@ def fetch(kind):
     if len(data) > 4_000_000:
         raise ValueError("Catalog too large")
     return json.loads(data)
+
+
+def words(raw, lang):
+    """Build a reproducible ws1 link without sending the list to a service."""
+    if len(raw) > 96 or not re.fullmatch(r"[A-Za-z ,，、\t\r\n]+", raw):
+        raise ValueError("Expected English words")
+    items = re.split(r"[ ,，、\t\r\n]+", raw.strip().upper())
+    if not 2 <= len(items) <= 6 or len(set(items)) != len(items) or not all(
+        2 <= len(word) <= 8 for word in items
+    ):
+        raise ValueError("Expected 2 to 6 distinct words of 2 to 8 letters")
+    return SITE + ("/en" if lang == "en" else "") + "/agents/#ws1=00000003." + ".".join(items)
 
 
 def quiz(raw, lang):
@@ -128,7 +140,7 @@ def search(kind, query, lang, host=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=("work","prompt","task","tool","quiz","play"))
+    parser.add_argument("kind", choices=("work","prompt","task","tool","quiz","play","words"))
     parser.add_argument("query", nargs="?")
     parser.add_argument("--lang", choices=("zh","en"), default="en")
     parser.add_argument("--host")
@@ -136,7 +148,11 @@ def main():
     if args.host and args.kind != "tool":
         parser.error("--host applies only to tools")
     try:
-        if args.kind == "quiz":
+        if args.kind == "words":
+            if not args.query:
+                parser.error("Pass a comma-separated word list")
+            print(words(args.query, args.lang))
+        elif args.kind == "quiz":
             if args.query is not None:
                 parser.error("Pass quiz text through stdin")
             raw = sys.stdin.buffer.read(8193)
@@ -148,6 +164,8 @@ def main():
                 parser.error("Enter a query")
             print(json.dumps(search(args.kind,args.query,args.lang,args.host), ensure_ascii=False))
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        if args.kind == "words":
+            parser.exit(1, "Use 2 to 6 distinct English words of 2 to 8 letters each.\n")
         parser.exit(1, "Quiz input invalid. Check the format.\n" if args.kind=="quiz" else
                     "Catalog unavailable or incompatible. Check https://tongkuan.app/agents/\n")
 
