@@ -1,0 +1,127 @@
+"""Read public YesThis catalogs or assemble a local quiz. Python 3.9+."""
+import argparse
+import base64
+import json
+import re
+import sys
+import urllib.request
+
+SITE = "https://tongkuan.app"
+PATHS = {"prompt": "/prompts.json", "work": "/tasks.json", "task": "/tasks.json",
+         "tool": "/resources.json", "overlay": "/catalog/resources.json"}
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        raise ValueError("Unexpected catalog redirect")
+
+
+def fetch(kind):
+    request = urllib.request.Request(SITE + PATHS[kind], headers={"User-Agent": "YesThis-Skill/1.0"})
+    with urllib.request.build_opener(NoRedirect()).open(request, timeout=15) as response:
+        data = response.read(4_000_001)
+    if len(data) > 4_000_000:
+        raise ValueError("Catalog too large")
+    return json.loads(data)
+
+
+def quiz(raw, lang):
+    lines = [line.strip() for line in raw.splitlines() if line.strip()]
+    text = "\n".join(lines)
+    def size(s):
+        return len(s.encode("utf-16-le")) // 2
+    if len(lines) != 16 or size(text) > 1400 or len(text.encode()) > 2100 or size(lines[0]) > 60:
+        raise ValueError("Expected 16 lines within the quiz limits")
+    if re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\u202a-\u202e\u2066-\u2069]", text):
+        raise ValueError("Control characters are not supported")
+    for i in (1, 6, 11):
+        choices = lines[i+1:i+4]
+        values = [s.removeprefix("*").strip() for s in choices]
+        if (sum(s.startswith("*") for s in choices) != 1 or len(set(values)) != 3
+                or not all(values) or max(map(size, values)) > 70
+                or size(lines[i]) > 130 or size(lines[i+4]) > 180):
+            raise ValueError("Check question " + str(1 + (i-1)//5))
+    code = base64.urlsafe_b64encode(text.encode()).decode().rstrip("=")
+    return SITE + ("/en/" if lang == "en" else "/") + "challenge/#q1=" + code
+
+
+def candidates(kind, lang, host):
+    data = fetch(kind)
+    if kind == "tool":
+        overlay = fetch("overlay")
+        if overlay["schema"] != 1 or not isinstance(overlay["hidden"], list) or not isinstance(overlay["items"], list):
+            raise ValueError("Invalid resource feed")
+        hidden = set(overlay["hidden"])
+        data = [x for x in data if x["url"] not in hidden] + overlay["items"]
+    elif kind in ("work", "task"):
+        data = data[kind+"s"]
+    for item in data:
+        if kind == "tool":
+            hosts = item.get("hosts") or [item["agent"]]
+            if host and host.casefold() not in [x.casefold() for x in hosts]:
+                continue
+            result = dict(name=item.get("zhName") if lang=="zh" else item["name"],
+                          purpose=item[lang], url=item["url"], hosts=hosts, type=item["type"],
+                          notice=item.get("notice", {}).get(lang))
+            terms = [item["name"], item.get("zhName"), item["group"], item["zh"], item["en"], item["type"]]
+        elif kind == "work":
+            guide = item["guideEn" if lang=="en" else "guide"]
+            result = dict(id=item["id"], title=item["title"][lang], author=item["author"], url=SITE+guide)
+            terms = [item["id"], *item["title"].values(), item["author"], item.get("model")]
+        else:
+            local = item[lang]
+            result = dict(id=item["id"], **local)
+            if kind == "task":
+                result["page"] = SITE + ("/en/" if lang=="en" else "/")
+            terms = [item["id"], item["zh"]["title"], item["en"]["title"], local.get("prompt")]
+        yield [str(t).casefold() for t in terms if t], result
+
+
+def search(kind, query, lang, host=None):
+    q = query.strip().casefold()
+    if not q:
+        raise ValueError("Enter a topic or ID")
+    matches = []
+    for terms, result in candidates(kind, lang, host):
+        if q in terms:
+            rank = 0
+        elif kind=="work" and q.isdecimal():
+            continue
+        elif any(q in t for t in terms):
+            rank = 1
+        elif all(any(word in t for t in terms) for word in q.split()):
+            rank = 2
+        else:
+            continue
+        matches.append((rank, result))
+    return [row for _,row in sorted(matches, key=lambda x:x[0])[:3]]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("kind", choices=("work","prompt","task","tool","quiz"))
+    parser.add_argument("query", nargs="?")
+    parser.add_argument("--lang", choices=("zh","en"), default="en")
+    parser.add_argument("--host")
+    args = parser.parse_args()
+    if args.host and args.kind != "tool":
+        parser.error("--host applies only to tools")
+    try:
+        if args.kind == "quiz":
+            if args.query is not None:
+                parser.error("Pass quiz text through stdin")
+            raw = sys.stdin.buffer.read(8193)
+            if len(raw)>8192:
+                raise ValueError("Input too long")
+            print(quiz(raw.decode("utf-8"), args.lang))
+        else:
+            if not args.query:
+                parser.error("Enter a query")
+            print(json.dumps(search(args.kind,args.query,args.lang,args.host), ensure_ascii=False))
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        parser.exit(1, "Quiz input invalid. Check the format.\n" if args.kind=="quiz" else
+                    "Catalog unavailable or incompatible. Check https://tongkuan.app/agents/\n")
+
+
+if __name__ == "__main__":
+    main()
