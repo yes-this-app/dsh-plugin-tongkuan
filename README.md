@@ -38,6 +38,16 @@ Use tongkuan_prompt offline to find [20 examples](https://tongkuan.app/en/exampl
 
 Search with tongkuan_find, prepare a task with tongkuan_start, or adapt a work with tongkuan_make. Only the public directory is fetched. No search terms are sent. Open the returned local URL on tongkuan.app to continue. Third-party links are references only.
 
+## Claude Code · YesThis marketplace
+
+Claude Code 2.1.275+ · 先[查看代码](skills/tongkuan/)，再在 Claude Code 输入下面一行。已装同款 Skill 的用户只需保留一种安装方式。
+
+Review [the skill and helper](skills/tongkuan/), then run this inside Claude Code. Choose one installation method to avoid duplicates.
+
+```text
+/plugin install tongkuan --marketplace yes-this-app/dsh-plugin-tongkuan
+```
+
 ## Codex / Claude Code · Agent Skill
 
 不需要 DSH。在项目目录执行下方命令，选择你使用的助手。先[查看 Skill 和脚本](skills/tongkuan/)，确认安装范围。已安装同名 Skill 时请先比对内容。
