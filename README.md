@@ -46,6 +46,25 @@ Use tongkuan_prompt offline to find [20 examples](https://tongkuan.app/en/exampl
 
 Search with tongkuan_find, prepare a task with tongkuan_start, or adapt a work with tongkuan_make. Only the public directory is fetched. No search terms are sent. Open the returned local URL on tongkuan.app to continue. Third-party links are references only.
 
+## Qwen Code
+
+在终端运行下面的命令，核对来源和技能清单后确认。Qwen Code 会下载整个仓库。只想在一个项目里使用技能，可以从[技能目录](skills/tongkuan)取出 `SKILL.md` 和 `tongkuan.py`，放到项目的 `.qwen/skills/tongkuan/`，两种方式选一种即可。
+
+```sh
+qwen extensions install https://github.com/yes-this-app/dsh-plugin-tongkuan:tongkuan
+qwen extensions list
+```
+
+试试「用同款找三件适合做互动贺卡的作品，附上原作者和链接」或「用同款给一个会议整理模板，不要发送消息」。查找工具时，可以要求只推荐标注兼容 Qwen Code 的结果。没有匹配表示目录没有对应记录。
+
+Qwen Code 0.30.8 recognized one skill via the Claude marketplace adapter. It downloaded the whole repository and displayed the version as `undefined`. Check for `tongkuan` under Skills. Installation, Chinese lookups with the Python helper and removal were tested separately from model invocation.
+
+卸载上述扩展 · Remove the extension
+
+```sh
+qwen extensions uninstall tongkuan
+```
+
 ## GitHub Copilot CLI
 
 已安装 Copilot CLI 的用户可以从 YesThis 品牌市场安装同款技能。先查看仓库内容，再运行以下命令。
