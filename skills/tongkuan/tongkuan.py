@@ -7,7 +7,7 @@ import sys
 import urllib.request
 
 SITE = "https://tongkuan.app"
-PATHS = {"prompt": "/prompts.json", "work": "/tasks.json", "task": "/tasks.json",
+PATHS = {"play": "/play/agent.json", "prompt": "/prompts.json", "work": "/tasks.json", "task": "/tasks.json",
          "tool": "/resources.json", "overlay": "/catalog/resources.json"}
 
 
@@ -45,6 +45,33 @@ def quiz(raw, lang):
     return SITE + ("/en/" if lang == "en" else "/") + "challenge/#q1=" + code
 
 
+def play(query, lang):
+    """Generate planet links locally, or match a public experiment brief."""
+    key = query.strip().casefold()
+    if not key or lang not in ("en", "zh"):
+        raise ValueError("Invalid topic or language")
+    base = SITE + ("/en" if lang == "en" else "") + "/play/"
+    for planet, name in (("earth","地球"), ("mars","火星"), ("moon","月球")):
+        if key in (planet, name):
+            return [{"planet": planet, "challenge": base + "#guess-" + planet,
+                     "experiment": base + "#" + planet}]
+    locales = fetch("play")["locales"]
+    aliases = {1050:"投篮 篮球 basketball", 1029:"逆风 风向 crosswind",
+               1022:"造桥 建桥 搭桥 bridge", 1033:"坡道 轨道 ramp",
+               1049:"机器狗 步态 robot", 1044:"飞行 视差 parallax"}
+    terms = {}
+    for code in ("zh", "en"):
+        for item in locales[code]["briefs"]:
+            terms.setdefault(item["id"], []).extend([item["question"], item["prompt"]])
+    rows = locales[lang]["briefs"]
+    matches = []
+    for row in rows:
+        text = " ".join(terms[row["id"]] + [aliases.get(row["id"], "")]).casefold()
+        if key == str(row["id"]) or (not key.isdecimal() and all(w in text for w in key.split())):
+            matches.append(row)
+    return matches[:3]
+
+
 def candidates(kind, lang, host):
     data = fetch(kind)
     if kind == "tool":
@@ -78,6 +105,8 @@ def candidates(kind, lang, host):
 
 
 def search(kind, query, lang, host=None):
+    if kind == "play":
+        return play(query, lang)
     q = query.strip().casefold()
     if not q:
         raise ValueError("Enter a topic or ID")
@@ -99,7 +128,7 @@ def search(kind, query, lang, host=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=("work","prompt","task","tool","quiz"))
+    parser.add_argument("kind", choices=("work","prompt","task","tool","quiz","play"))
     parser.add_argument("query", nargs="?")
     parser.add_argument("--lang", choices=("zh","en"), default="en")
     parser.add_argument("--host")
