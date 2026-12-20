@@ -133,8 +133,8 @@ The website supports 16 languages for core controls and the four guide tasks. So
 | 简体中文 | 选择「海报」，输入主题，再复制给 AI。 |
 | 繁體中文 | 選擇「海報」，輸入主題，再複製給 AI。 |
 | English | Choose Poster, enter a topic and copy the brief into your AI assistant. |
-| Español | Elige «Cartel», escribe el tema y copia las instrucciones en tu asistente de IA. |
-| Português (Brasil) | Escolha “Cartaz”, digite o tema e cole as instruções no seu assistente de IA. |
+| Español | [Crea un cartel para un taller de café en Bogotá](https://tongkuan.app/es/cartel-con-ia/). Cambia el nombre del evento y copia las instrucciones. |
+| Português (Brasil) | [Crie um cartaz para uma feira de artesanato em Recife](https://tongkuan.app/pt-br/cartaz-com-ia/). Troque o nome do evento e copie as instruções. |
 | Bahasa Indonesia | Pilih “Poster”, masukkan topik, lalu salin instruksi ke asisten AI Anda. |
 | Tiếng Việt | Chọn “Áp phích”, nhập chủ đề rồi sao chép hướng dẫn vào trợ lý AI. |
 | ไทย | เลือก “โปสเตอร์” ใส่หัวข้อ แล้วคัดลอกคำสั่งไปวางในผู้ช่วย AI |
