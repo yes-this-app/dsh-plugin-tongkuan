@@ -1,8 +1,12 @@
 # <img src="./icon.png" width="42" alt=""> 同款 · YesThis for DSH
 
-找一个喜欢的作品，把自己的主题交给 AI。支持 DeepSeek Harness、Codex 和 Claude Code。
+**[逛同款](https://tongkuan.app/) · [Explore YesThis](https://tongkuan.app/en/)**
 
-Find a reference and turn it into a project brief. Try an example before installing.
+还不知道用 AI 做什么？来同款逛逛 1,100 多件作品，也可以按需求找应用、工具和技能。看到喜欢的海报、演示文稿、短片或互动网页，换成自己的主题，把创作说明交给常用的 AI 助手。
+
+Explore 1,100+ AI projects or find apps, tools and skills for a task. Pick a poster, slide deck, short video or interactive site you like. Adapt the instructions to your topic and take them to your AI assistant.
+
+### 在 AI 助手里使用同款 · Use YesThis with DeepSeek Harness, Codex or Claude Code
 
 [中文使用指南](https://tongkuan.app/agents/) · [Try a task in your language](https://tongkuan.app/en/agents/) · [16 languages](#languages)
 
