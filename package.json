@@ -1,0 +1,25 @@
+{
+  "name": "dsh-plugin-tongkuan",
+  "version": "0.7.9",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.mjs",
+  "files": [
+    "dist/index.mjs",
+    "README.md",
+    "cordis.patch.yml"
+  ],
+  "description": "同款 · Find tools, discover examples and prepare creative briefs in DeepSeek Harness",
+  "keywords": [
+    "deepseek",
+    "dsh-plugin"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "0.2.2-alpha.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
