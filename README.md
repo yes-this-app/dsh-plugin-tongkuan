@@ -4,6 +4,10 @@
 
 Find a reference and turn it into a project brief. Try an example before installing.
 
+**试着问同款** · 「做个找单词游戏」「三题挑战」「投篮实验」「我刚装好 Claude Code 能干什么」。打开返回的链接即可开始。
+
+**Try asking YesThis** · “Make a word search”, “Quiz maker”, “Gravity lab” or “Getting started with Codex”. Open the returned link to start.
+
 **免安装试玩** · [咖啡店找单词](https://tongkuan.app/word-search/#ws1=00000003.COFFEE.TEA.MILK.LATTE) · [Play in English](https://tongkuan.app/en/word-search/#ws1=00000003.COFFEE.TEA.MILK.LATTE)
 
 点单词的首尾字母。换成自己的词表，就能出题给朋友。链接包含词表，请勿填写隐私信息。
@@ -72,12 +76,12 @@ https://tongkuan.app/dsh/index.json
 
 ### GitHub · DSH CLI
 
-已安装 DSH 的用户可在终端直接安装。以下命令将版本固定为已验证的 0.7.17。
+已安装 DSH 的用户可在终端直接安装。以下命令将版本固定为已验证的 0.7.18。
 
-With DSH installed, run this in a terminal to install the verified 0.7.17 revision.
+With DSH installed, run this in a terminal to install the verified 0.7.18 revision.
 
 ```sh
-dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#v0.7.17 --ignore-scripts
+dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#v0.7.18 --ignore-scripts
 ```
 
 ### 试一试 · Try it
