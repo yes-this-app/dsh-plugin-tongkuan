@@ -6,7 +6,7 @@
 
 Explore 1,100+ AI projects or find apps, tools and skills for a task. Pick a poster, slide deck, short video or interactive site you like. Adapt the instructions to your topic and take them to your AI assistant.
 
-### 在 AI 助手里使用同款 · Use YesThis with DeepSeek Harness, Codex or Claude Code
+### 在 AI 助手里使用同款 · Use YesThis with DeepSeek Harness, Copilot CLI, Codex or Claude Code
 
 [中文使用指南](https://tongkuan.app/agents/) · [Try a task in your language](https://tongkuan.app/en/agents/) · [16 languages](#languages)
 
@@ -45,6 +45,32 @@ Use tongkuan_prompt offline to find [20 examples](https://tongkuan.app/en/exampl
 使用 tongkuan_find 搜索应用、插件与作品，tongkuan_start 准备任务，tongkuan_make 生成制作说明。返回的 local 字段是 https://tongkuan.app 上的网页链接。插件按需同步已审核的公开目录，断网时使用当前会话缓存或内置目录，不自动安装工具、上传材料或支付。
 
 Search with tongkuan_find, prepare a task with tongkuan_start, or adapt a work with tongkuan_make. Only the public directory is fetched. No search terms are sent. Open the returned local URL on tongkuan.app to continue. Third-party links are references only.
+
+## GitHub Copilot CLI
+
+已安装 Copilot CLI 的用户可以从 YesThis 品牌市场安装同款技能。先查看仓库内容，再运行以下命令。
+
+Review the [skill files](skills/tongkuan) before installing from the YesThis community marketplace. Run these commands in your terminal.
+
+```sh
+copilot plugin marketplace add yes-this-app/dsh-plugin-tongkuan
+copilot plugin marketplace browse yesthis
+copilot plugin install tongkuan@yesthis
+copilot plugin list
+```
+
+试着问「用同款找作品 942，保留原作者，写一个适合触屏的原创游戏制作说明。」
+
+Try asking “Use tongkuan to find work 942. Credit the creator and give me a brief for an original touch-friendly game.”
+
+Tested with Copilot CLI 1.0.129 at [ff2a326](https://github.com/yes-this-app/dsh-plugin-tongkuan/tree/ff2a3267a7bebeb5b96eaa286652204da682cf66). The install reported one skill. The bundled Python helper returned [English](https://tongkuan.app/en/works/942/) and [中文](https://tongkuan.app/works/942/) references with the same ID and creator. This checks installation and lookup. Automatic skill selection depends on your session.
+
+卸载技能并移除品牌市场 · Remove the skill and marketplace
+
+```sh
+copilot plugin uninstall tongkuan@yesthis
+copilot plugin marketplace remove yesthis
+```
 
 ## Claude Code · YesThis marketplace
 
