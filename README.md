@@ -57,7 +57,9 @@ qwen extensions list
 
 试试「用同款找三件适合做互动贺卡的作品，附上原作者和链接」或「用同款给一个会议整理模板，不要发送消息」。查找工具时，可以要求只推荐标注兼容 Qwen Code 的结果。没有匹配表示目录没有对应记录。
 
-Qwen Code 0.30.8 recognized one skill via the Claude marketplace adapter. It downloaded the whole repository and displayed the version as `undefined`. Check for `tongkuan` under Skills. Installation, Chinese lookups with the Python helper and removal were tested separately from model invocation.
+通用技能和 DSH 插件分别编号。旧版清单可能显示 `undefined`。请在 Skills 下查找 `tongkuan`。
+
+Qwen Code 0.30.8 recognized one skill via the Claude marketplace adapter. It downloads the whole repository. The marketplace skill has its own version, separate from the DSH package. Check for `tongkuan` under Skills. Installation, Chinese lookups with the Python helper and removal were tested separately from model invocation.
 
 卸载上述扩展 · Remove the extension
 
