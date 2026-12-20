@@ -62,12 +62,12 @@ https://tongkuan.app/dsh/index.json
 
 ### GitHub · DSH CLI
 
-已安装 DSH 的用户可在终端直接安装。以下命令将版本固定为已验证的 0.7.12。
+已安装 DSH 的用户可在终端直接安装。以下命令将版本固定为已验证的 0.7.13。
 
-With DSH installed, run this in a terminal to install the verified 0.7.12 revision.
+With DSH installed, run this in a terminal to install the verified 0.7.13 revision.
 
 ```sh
-dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#17bd5b1d967c5ec314784959c2f87bb8cab1e792 --ignore-scripts
+dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#v0.7.13 --ignore-scripts
 ```
 
 ### 试一试 · Try it
@@ -78,4 +78,4 @@ dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#17bd5b1d967
 
 [查看参考作品](https://tongkuan.app/works/48/) · [View the example](https://tongkuan.app/en/works/48/)
 
-Tested with DSH 0.2.2-alpha.3. The built-in directory works offline. The only network request made by the plugin is a periodic check for reviewed updates on tongkuan.app. Website features depend on the deployed site version.
+Tested with DSH 0.2.2-alpha.3 and 0.3.0-rc.4. The built-in directory works offline. The only network request made by the plugin is a periodic check for reviewed updates on tongkuan.app. Website features depend on the deployed site version.
