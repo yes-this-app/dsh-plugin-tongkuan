@@ -1,8 +1,14 @@
-# 同款 · YesThis for DSH
+# <img src="./icon.png" width="42" alt=""> 同款 · YesThis for DSH
+
+找一个喜欢的作品，把自己的主题交给 AI。支持 DeepSeek Harness、Codex 和 Claude Code。
+
+Find a reference and turn it into a project brief. Try an example before installing.
+
+[互动作品](https://tongkuan.app/works/#play) · [短片](https://tongkuan.app/works/#video) · [图片](https://tongkuan.app/works/#image) · [安装指南](https://tongkuan.app/agents/)
+
+[Interactive](https://tongkuan.app/en/works/#play) · [Videos](https://tongkuan.app/en/works/#video) · [Images](https://tongkuan.app/en/works/#image) · [Setup](https://tongkuan.app/en/agents/)
 
 [![云海之上的鲸 · A whale above the clouds](https://tongkuan.app/assets/54.webp)](https://tongkuan.app/works/54/#piece/54)
-
-**先看作品，再用自己的题材做一版。** Try a project before installing.
 
 [微缩工作室 · Miniature studio](https://tongkuan.app/works/16/#piece/16) · [网页演示 · Slides](https://tongkuan.app/works/20/#piece/20) · [互动星系 · Galaxy](https://tongkuan.app/works/30/#piece/30)
 
