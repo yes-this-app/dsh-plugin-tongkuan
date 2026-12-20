@@ -54,6 +54,15 @@ Review [the skill and helper](skills/tongkuan/), then run this inside Claude Cod
 
 ## Codex / Claude Code · Agent Skill
 
+[下载完整技能包 · Download the Skill ZIP](https://tongkuan.app/agents/tongkuan-skill-4dc49f0.zip) · [查看对应文件 · Inspect files](https://github.com/yes-this-app/dsh-plugin-tongkuan/tree/4dc49f0c0dc3a7db31b3b53550659320eb9e40ac/skills/tongkuan)
+
+<details>
+<summary>校验下载文件 · Verify the download</summary>
+
+SHA-256 · <code>5d5b3f505c73e43587da19542e3d3c8f5ee33bc4562d8eba653a5c516b63a66f</code>
+
+</details>
+
 不需要 DSH。在项目目录执行下方命令，选择你使用的助手。先[查看 Skill 和脚本](skills/tongkuan/)，确认安装范围。已安装同名 Skill 时请先比对内容。
 
 No DSH required. Review [the skill and helper](skills/tongkuan/), run this in your project and select your agent. Check any existing tongkuan skill before replacing it.
