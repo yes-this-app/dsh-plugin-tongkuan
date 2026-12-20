@@ -1,0 +1,27 @@
+{
+  "name": "yesthis",
+  "owner": {
+    "name": "YesThis",
+    "email": "help@tongkuan.app"
+  },
+  "plugins": [
+    {
+      "name": "tongkuan",
+      "source": "./",
+      "strict": false,
+      "description": "Find creative examples and tools, adapt a poster or slide brief, and make playable word searches or quizzes.",
+      "homepage": "https://tongkuan.app/en/agents/",
+      "category": "productivity",
+      "keywords": [
+        "creative-briefs",
+        "slides",
+        "posters",
+        "quiz",
+        "同款"
+      ]
+    }
+  ],
+  "metadata": {
+    "description": "Creative workflows from YesThis for Claude Code."
+  }
+}
