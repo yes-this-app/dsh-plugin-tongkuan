@@ -10,9 +10,9 @@ Find a reference and turn it into a project brief. Try an example before install
 
 Tap the first and last letters. Change the words to challenge a friend. Links contain the word list, so leave out private details.
 
-[水月间 · 姑苏园林](https://tongkuan.app/works/1077/?via=github_release) · [睡莲池找单词](https://tongkuan.app/works/1075/?via=github_release) · [试玩江湾末班车](https://tongkuan.app/works/1066/?via=github_release) · [火星投篮挑战](https://tongkuan.app/play/#guess-mars) · [互动作品](https://tongkuan.app/works/#play) · [短片](https://tongkuan.app/works/#video) · [图片](https://tongkuan.app/works/#image) · [安装指南](https://tongkuan.app/agents/)
+[会变色的玻璃刺球](https://tongkuan.app/works/1082/?via=github_release) · [雪花分形](https://tongkuan.app/works/1084/?via=github_release) · [走进卡特加尔农舍](https://tongkuan.app/works/1089/?via=github_release)
 
-[Moonlit Suzhou](https://tongkuan.app/en/works/1077/?via=github_release) · [Pond Search](https://tongkuan.app/en/works/1075/?via=github_release) · [Jiangwan Last Train](https://tongkuan.app/en/works/1066/?via=github_release) · [Try the Mars shot](https://tongkuan.app/en/play/#guess-mars) · [Interactive](https://tongkuan.app/en/works/#play) · [Videos](https://tongkuan.app/en/works/#video) · [Images](https://tongkuan.app/en/works/#image) · [Setup](https://tongkuan.app/en/agents/)
+[Color-shifting glass star](https://tongkuan.app/en/works/1082/?via=github_release) · [Fractal snowflake](https://tongkuan.app/en/works/1084/?via=github_release) · [Kathgarh Farm House](https://tongkuan.app/en/works/1089/?via=github_release)
 
 [![云海之上的鲸 · A whale above the clouds](https://tongkuan.app/assets/54.webp)](https://tongkuan.app/works/54/#piece/54)
 
@@ -72,12 +72,12 @@ https://tongkuan.app/dsh/index.json
 
 ### GitHub · DSH CLI
 
-已安装 DSH 的用户可在终端直接安装。以下命令将版本固定为已验证的 0.7.16。
+已安装 DSH 的用户可在终端直接安装。以下命令将版本固定为已验证的 0.7.17。
 
-With DSH installed, run this in a terminal to install the verified 0.7.16 revision.
+With DSH installed, run this in a terminal to install the verified 0.7.17 revision.
 
 ```sh
-dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#v0.7.16 --ignore-scripts
+dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#v0.7.17 --ignore-scripts
 ```
 
 ### 试一试 · Try it
