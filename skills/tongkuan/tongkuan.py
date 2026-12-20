@@ -1,5 +1,6 @@
 """Read public YesThis catalogs or create a quiz or word search offline. Python 3.9+."""
 import argparse
+import html
 import base64
 import json
 import re
@@ -116,12 +117,60 @@ def candidates(kind, lang, host):
         yield [str(t).casefold() for t in terms if t], result
 
 
+COLLECTIONS = (
+    (("饮料上新", "饮品上新", "饮料广告", "饮品广告", "drink launch", "beverage launch", "drink ad"), (15, 138, 57)),
+    (("电影宣传", "电影宣发", "film pitch", "pitch a film", "movie campaign"), (53, 401, 68)),
+    (("互动贺卡", "节日贺卡", "interactive greeting", "interactive card"), (1084, 1079, 1085)),
+)
+
+
+def extract_brief(page, lang):
+    heading = "制作要点" if lang == "zh" else "How to make it"
+    body = page.partition('<div id="guide">')[2].partition('</div>')[0]
+    raw = body.partition('<h2>'+heading+'</h2><p>')[2]
+    text, end, _ = raw.partition('</p>')
+    if not end or not text.strip() or '<' in text or len(text) > 16000:
+        raise ValueError("Missing public brief")
+    return html.unescape(text).strip()
+
+
+def brief(query, lang):
+    rows = search("work", query, lang)
+    if not rows:
+        return []
+    row = rows[0]
+    ident = row["id"]
+    if type(ident) is not int or not 0 < ident < 1000000:
+        raise ValueError("Invalid work ID")
+    url = SITE + ("/en" if lang=="en" else "") + "/works/" + str(ident) + "/"
+    if row["url"] != url:
+        raise ValueError("Unexpected guide address")
+    request = urllib.request.Request(url, headers={"User-Agent": "YesThis-Skill/1.1"})
+    with urllib.request.build_opener(NoRedirect()).open(request, timeout=15) as response:
+        data = response.read(512001)
+    if len(data)>512000:
+        raise ValueError("Guide too large")
+    return [dict(row, reference_brief=extract_brief(data.decode("utf-8"), lang))]
+
+
 def search(kind, query, lang, host=None):
+    if kind == "brief":
+        return brief(query, lang)
     if kind == "play":
         return play(query, lang)
     q = query.strip().casefold()
     if not q:
         raise ValueError("Enter a topic or ID")
+    if kind == "work":
+        for aliases, ids in COLLECTIONS:
+            if any(q == key or (not key.isascii() and key in q) or
+                   (key.isascii() and re.search(r"\b"+re.escape(key)+r"s?\b", q)) for key in aliases):
+                found = {row["id"]:row for _,row in candidates(kind, lang, host) if row["id"] in ids}
+                order = [i for i in ids if i in found]
+                if order:
+                    link = SITE + ("/en" if lang=="en" else "") + "/works/#picks=" + ",".join(map(str, order))
+                    return [dict(found[i], collection=link) for i in order]
+                return []
     matches = []
     for terms, result in candidates(kind, lang, host):
         if q in terms:
@@ -140,7 +189,7 @@ def search(kind, query, lang, host=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=("work","prompt","task","tool","quiz","play","words"))
+    parser.add_argument("kind", choices=("work","brief","prompt","task","tool","quiz","play","words"))
     parser.add_argument("query", nargs="?")
     parser.add_argument("--lang", choices=("zh","en"), default="en")
     parser.add_argument("--host")
