@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-tongkuan",
-  "version": "0.7.25",
+  "version": "0.7.32",
   "private": true,
   "type": "module",
   "main": "dist/index.mjs",

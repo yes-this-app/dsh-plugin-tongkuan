@@ -2,9 +2,9 @@
 
 **[逛同款](https://tongkuan.app/) · [Explore YesThis](https://tongkuan.app/en/)**
 
-还不知道用 AI 做什么？来同款逛逛 1,100 多件作品，也可以按需求找应用、工具和技能。看到喜欢的海报、演示文稿、短片或互动网页，换成自己的主题，把创作说明交给常用的 AI 助手。
+还不知道用 AI 做什么？来同款逛逛 1,200 多件作品，也可以按需求找应用、工具和技能。看到喜欢的海报、演示文稿、短片或互动网页，换成自己的主题，把创作说明交给常用的 AI 助手。
 
-Explore 1,100+ AI projects or find apps, tools and skills for a task. Pick a poster, slide deck, short video or interactive site you like. Adapt the instructions to your topic and take them to your AI assistant.
+Explore 1,200+ AI projects or find apps, tools and skills for a task. Pick a poster, slide deck, short video or interactive site you like. Adapt the instructions to your topic and take them to your AI assistant.
 
 [手机试玩软糖叠印](https://tongkuan.app/works/1166/) · [Try the interactive print](https://tongkuan.app/en/works/1166/)
 
@@ -161,12 +161,12 @@ https://tongkuan.app/dsh/index.json
 
 ### GitHub · DSH CLI
 
-已安装 DSH 的用户可在终端直接安装。以下命令将版本固定为已验证的 0.7.25。
+已安装 DSH 的用户可在终端直接安装。以下命令将版本固定为已验证的 0.7.32。
 
-With DSH installed, run this in a terminal to install the verified 0.7.25 revision.
+With DSH installed, run this in a terminal to install the verified 0.7.32 revision.
 
 ```sh
-dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#v0.7.25 --ignore-scripts
+dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#v0.7.32 --ignore-scripts
 ```
 
 ### 试一试 · Try it
