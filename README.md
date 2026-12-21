@@ -161,13 +161,19 @@ https://tongkuan.app/dsh/index.json
 
 ### GitHub · DSH CLI
 
-已安装 DSH 的用户可在终端直接安装。以下命令将版本固定为已验证的 0.7.37。
+已安装 DSH 的用户可在终端直接安装。以下命令将版本固定为已验证的 0.7.38。
 
-With DSH installed, run this in a terminal to install the verified 0.7.37 revision.
+With DSH installed, run this in a terminal to install the verified 0.7.38 revision.
 
 ```sh
-dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#v0.7.37 --ignore-scripts
+dsh plugin --profile web add github:yes-this-app/dsh-plugin-tongkuan#v0.7.38 --ignore-scripts
 ```
+
+### DSH Hub · Guided setup
+
+Review the Cordis patch before enabling the plugin in your chosen profile. Restart that profile after installation. To remove it, disable and remove dsh-plugin-tongkuan in the same profile and restart it. The plugin reads the public catalog at tongkuan.app and falls back to bundled data offline.
+
+启用前请先检查 Cordis 配置，在目标配置中安装后重启该配置。卸载时在同一配置内停用并移除 dsh-plugin-tongkuan，然后重启该配置。插件会读取同款公开目录，断网时使用内置数据。
 
 ### 试一试 · Try it
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-tongkuan",
-  "version": "0.7.37",
+  "version": "0.7.38",
   "private": true,
   "type": "module",
   "main": "dist/index.mjs",
@@ -20,6 +20,39 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshWorkshop": {
+    "schema": "omdsh-workshop-package/v1",
+    "type": "plugin",
+    "integration": {
+      "protocol": "harness-cordis",
+      "artifact": "cordis.patch.yml"
+    },
+    "install": {
+      "mode": "guided",
+      "adapter": "third-party",
+      "failurePolicy": "manual",
+      "touchesCurrentBeforeActivation": true
+    },
+    "lifecycle": {
+      "activation": "restart-profile",
+      "dispose": "unknown"
+    },
+    "permissions": [
+      "network:read"
+    ],
+    "capability": {
+      "id": "tongkuan_make",
+      "kind": "tool",
+      "invocation": "tongkuan_make({\"id\":48,\"topic\":\"Sunday coffee workshop\"})",
+      "expected": "The result has id 48, a brief containing Sunday coffee workshop and a posterEditor.local link to tongkuan.app."
+    },
+    "evidence": {
+      "install": "README.md",
+      "failureIsolation": null,
+      "hotReload": null,
+      "remove": "README.md"
     }
   }
 }
